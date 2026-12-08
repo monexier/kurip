@@ -1,3 +1,4 @@
+import * as Linking from 'expo-linking';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -23,7 +24,7 @@ export default function Login() {
     else onOk();
   }
 
-  const send = () => run(() => supabase.auth.signInWithOtp({ email: email.trim() }), () => setSent(true));
+  const send = () => run(() => supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: Linking.createURL('auth') } }), () => setSent(true));
   const verify = () =>
     run(() => supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' }), () => router.replace('/'));
   const signInPassword = () =>
@@ -47,7 +48,7 @@ export default function Login() {
         editable={!sent}
       />
       {mode === 'code' && sent && (
-        <TextInput testID="code" style={styles.input} placeholder="Code from the email" placeholderTextColor="#888" keyboardType="number-pad" value={code} onChangeText={setCode} />
+        <TextInput testID="code" style={styles.input} placeholder="Or type the code, if the email has one" placeholderTextColor="#888" keyboardType="number-pad" value={code} onChangeText={setCode} />
       )}
       {mode === 'password' && (
         <TextInput testID="password" style={styles.input} placeholder="Password" placeholderTextColor="#888" secureTextEntry value={password} onChangeText={setPassword} />
@@ -56,6 +57,7 @@ export default function Login() {
         {busy ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>{label}</Text>}
       </Pressable>
       {error && <Text style={styles.err}>{error}</Text>}
+      {mode === 'code' && sent && <Text style={styles.note}>Check your email on this phone and tap the sign-in link. It opens Kurip.</Text>}
       <Pressable
         onPress={() => {
           setMode(mode === 'code' ? 'password' : 'code');
@@ -81,5 +83,6 @@ const styles = StyleSheet.create({
   btn: { backgroundColor: colors.pin, borderRadius: 10, padding: 15, alignItems: 'center' },
   btnText: { color: '#fff', fontSize: 16, fontWeight: '700' },
   err: { color: '#ff8a80' },
+  note: { color: '#ddd', fontSize: 15, lineHeight: 21 },
   switch: { color: '#bbb', textAlign: 'center', marginTop: 8, textDecorationLine: 'underline' },
 });

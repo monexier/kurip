@@ -15,6 +15,8 @@ export const supabase = createClient(url || 'https://example.supabase.co', anonK
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
+    // Magic links come back to the app as kurip://auth?code=... (see src/app/auth.tsx)
+    flowType: 'pkce',
   },
 });
 
