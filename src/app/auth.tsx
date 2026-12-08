@@ -12,7 +12,10 @@ export default function AuthCallback() {
     if (!params.code) return;
     supabase.auth.exchangeCodeForSession(params.code).then(({ error }) => {
       if (error) setError(error.message);
-      else router.replace('/');
+      else {
+        if (router.canDismiss()) router.dismissAll();
+        router.replace('/');
+      }
     });
   }, [params.code]);
 

@@ -10,7 +10,7 @@ import { colors } from '@/lib/theme';
 // Opens the camera with automatic page edge detection and crop (Google ML Kit on Android).
 // Several pages can be scanned in one go.
 export default function Scan() {
-  const { session } = useSession();
+  const { session, loading } = useSession();
   const [status, setStatus] = useState<string>();
   const [error, setError] = useState<string>();
   const started = useRef(false);
@@ -61,6 +61,7 @@ export default function Scan() {
     }
   }, [session]);
 
+  if (loading) return <ActivityIndicator color="#fff" size="large" style={{ flex: 1 }} />;
   if (!session) return <Redirect href="/login" />;
 
   return (

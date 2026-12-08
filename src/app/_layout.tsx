@@ -18,7 +18,7 @@ export default function RootLayout() {
         }}
       >
         <Stack.Screen name="index" options={{ title: 'Kurip' }} />
-        <Stack.Screen name="login" options={{ title: 'Sign in' }} />
+        <Stack.Screen name="login" options={{ title: 'Sign in', headerBackVisible: false }} />
         <Stack.Screen name="auth" options={{ title: 'Signing in' }} />
         <Stack.Screen name="capture" options={{ title: 'Quick idea', presentation: 'modal' }} />
         <Stack.Screen name="scan" options={{ title: 'Scan page' }} />

@@ -1,12 +1,22 @@
 import * as Linking from 'expo-linking';
-import { router } from 'expo-router';
+import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSession } from '@/lib/session';
 import { supabase } from '@/lib/supabase';
 import { colors } from '@/lib/theme';
 
+const looksLikeEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());
+
+// Go home and drop any sign-in screens left in the history, so Back doesn't return here.
+function goHome() {
+  if (router.canDismiss()) router.dismissAll();
+  router.replace('/');
+}
+
 // Sign in with a one-time email code (no password needed), or with a password.
 export default function Login() {
+  const { session } = useSession();
   const [mode, setMode] = useState<'code' | 'password'>('code');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -15,7 +25,11 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
 
+  if (session) return <Redirect href="/" />;
+
   async function run(fn: () => Promise<{ error: { message: string } | null }>, onOk: () => void) {
+    if (!looksLikeEmail(email)) return setError('Enter a valid email address.');
+    if (mode === 'password' && !password) return setError('Enter your password.');
     setBusy(true);
     setError(undefined);
     const { error } = await fn();
@@ -26,9 +40,11 @@ export default function Login() {
 
   const send = () => run(() => supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: Linking.createURL('auth') } }), () => setSent(true));
   const verify = () =>
-    run(() => supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' }), () => router.replace('/'));
+    !code.trim()
+      ? setError('Type the code from the email, or tap the link in it.')
+      : run(() => supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' }), goHome);
   const signInPassword = () =>
-    run(() => supabase.auth.signInWithPassword({ email: email.trim(), password }), () => router.replace('/'));
+    run(() => supabase.auth.signInWithPassword({ email: email.trim(), password }), goHome);
 
   const primary = mode === 'password' ? signInPassword : sent ? verify : send;
   const label = mode === 'password' ? 'Sign in' : sent ? 'Sign in' : 'Email me a code';
