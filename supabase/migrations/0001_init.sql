@@ -44,6 +44,9 @@ alter table public.pages add column search tsvector
   generated always as (to_tsvector('simple', coalesce(title, '') || ' ' || coalesce(raw_text, ''))) stored;
 create index pages_search on public.pages using gin (search);
 
+-- Explicit grants (new projects may not expose new tables to the API automatically)
+grant select, insert, update, delete on public.pages, public.items to authenticated;
+
 alter table public.pages enable row level security;
 alter table public.items enable row level security;
 
