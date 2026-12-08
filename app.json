@@ -1,0 +1,63 @@
+{
+  "expo": {
+    "name": "Kurip",
+    "slug": "kurip",
+    "scheme": "kurip",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.monexier.kurip"
+    },
+    "android": {
+      "package": "com.monexier.kurip",
+      "adaptiveIcon": {
+        "backgroundColor": "#FBF7EE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-image",
+      [
+        "expo-image-picker",
+        { "photosPermission": "Kurip uses your photos to add notebook pages." }
+      ],
+      [
+        "react-native-document-scanner-plugin",
+        { "cameraPermission": "Kurip uses the camera to scan your notebook pages." }
+      ],
+      [
+        "react-native-android-widget",
+        {
+          "widgets": [
+            {
+              "name": "QuickCapture",
+              "label": "Kurip quick idea",
+              "description": "One tap to add an idea or scan a page",
+              "minWidth": "180dp",
+              "minHeight": "50dp",
+              "targetCellWidth": 3,
+              "targetCellHeight": 1,
+              "resizeMode": "horizontal|vertical",
+              "previewImage": "./assets/widget-preview/quick-capture.png",
+              "updatePeriodMillis": 0
+            }
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}
