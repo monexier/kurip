@@ -3,8 +3,9 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createClient } from '@supabase/supabase-js';
 import { AppState, Platform } from 'react-native';
 
-const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
-const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
+// The publishable key is safe to ship in the app: row-level security protects the data.
+const url = process.env.EXPO_PUBLIC_SUPABASE_URL || 'https://vgrlqhgyfjxqireccrbi.supabase.co';
+const anonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || 'sb_publishable_k4xbb3beu0fMKrDQR6nhHg_ZFsdRRvp';
 
 export const isConfigured = Boolean(url && anonKey);
 
