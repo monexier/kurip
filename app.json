@@ -30,11 +30,15 @@
       "expo-image",
       [
         "expo-image-picker",
-        { "photosPermission": "Kurip uses your photos to add notebook pages." }
+        {
+          "photosPermission": "Kurip uses your photos to add notebook pages."
+        }
       ],
       [
         "react-native-document-scanner-plugin",
-        { "cameraPermission": "Kurip uses the camera to scan your notebook pages." }
+        {
+          "cameraPermission": "Kurip uses the camera to scan your notebook pages."
+        }
       ],
       [
         "react-native-android-widget",
@@ -53,6 +57,14 @@
               "updatePeriodMillis": 0
             }
           ]
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "extraProguardRules": "# ML Kit (document scanner) finds its components by reflection; keep them from R8.\n-keep class com.google.mlkit.** { *; }\n-keep class com.google.android.gms.internal.mlkit_** { *; }\n-keep class * implements com.google.firebase.components.ComponentRegistrar { <init>(); }\n-dontwarn com.google.mlkit.**"
+          }
         }
       ]
     ],
