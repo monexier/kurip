@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { Redirect, router } from 'expo-router';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useState } from 'react';
 import { ActivityIndicator, KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { addQuickNote } from '@/lib/api';
@@ -9,6 +10,8 @@ import { colors, handFont } from '@/lib/theme';
 // Opened from the home-screen widget (kurip://capture) or the ＋ Idea button.
 export default function Capture() {
   const { session, loading } = useSession();
+  // The screen sits under the stack header, so the keyboard offset must include it or Save ends up under the keyboard.
+  const headerHeight = useHeaderHeight();
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -31,7 +34,7 @@ export default function Capture() {
   }
 
   return (
-    <KeyboardAvoidingView behavior="padding" style={styles.wrap}>
+    <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={headerHeight} style={styles.wrap}>
       <View style={styles.paper}>
         <TextInput
           style={styles.input}

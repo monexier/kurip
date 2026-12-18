@@ -4,6 +4,9 @@ import { StatusBar } from 'expo-status-bar';
 import { SessionProvider } from '@/lib/session';
 import { colors } from '@/lib/theme';
 
+// Keep the notebook under any screen opened by a link (widget, email sign-in), so Back always leads home.
+export const unstable_settings = { anchor: 'index' };
+
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({ Caveat_500Medium, Caveat_700Bold });
   if (!fontsLoaded) return null;

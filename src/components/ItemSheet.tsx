@@ -1,4 +1,5 @@
 import { ActivityIndicator, Linking, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Markdown } from '@/components/Markdown';
 import { colors } from '@/lib/theme';
 import type { Item } from '@/lib/types';
 
@@ -28,7 +29,11 @@ export function ItemSheet({ item, n, onClose, onToggleDone }: { item?: Item; n: 
               </View>
             )}
             {item.research_status === 'error' && <Text style={styles.muted}>Research failed. Try re-reading the page.</Text>}
-            {item.research ? <Text style={styles.research}>{item.research}</Text> : null}
+            {item.research ? (
+              <View style={{ marginVertical: 8 }}>
+                <Markdown text={item.research} style={styles.research} />
+              </View>
+            ) : null}
             {item.links.map((l) => (
               <Pressable key={l.url} onPress={() => Linking.openURL(l.url)} style={styles.link}>
                 <Text style={styles.linkTitle} numberOfLines={2}>
@@ -57,7 +62,7 @@ const styles = StyleSheet.create({
   label: { fontSize: 15, color: colors.ink },
   row: { flexDirection: 'row', alignItems: 'center', marginVertical: 8 },
   muted: { color: colors.inkSoft, marginVertical: 8 },
-  research: { fontSize: 15, lineHeight: 22, color: colors.ink, marginVertical: 8 },
+  research: { fontSize: 15, lineHeight: 22, color: colors.ink },
   link: { paddingVertical: 10, borderTopWidth: StyleSheet.hairlineWidth, borderColor: '#ddd' },
   linkTitle: { fontSize: 15, color: colors.task, fontWeight: '600' },
   linkUrl: { fontSize: 12, color: colors.inkSoft },
